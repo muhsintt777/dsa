@@ -1,3 +1,7 @@
+// --- Directions
+// Implement classes Node and Linked Lists
+// See 'directions' document
+
 class Node {
   constructor(rec, next = null) {
     this.data = rec;
@@ -10,6 +14,17 @@ class LinkedList {
     this.head = null;
     this.count = 0;
     this.tail = null;
+  }
+
+  removeAt(index) {
+    if (!this.head) return;
+
+    if (index === 0) {
+      this.head = this.head.next;
+    } else {
+      const prevNode = this.getAt(index - 1);
+      prevNode.next = prevNode.next?.next || null;
+    }
   }
 
   getAt(index) {
